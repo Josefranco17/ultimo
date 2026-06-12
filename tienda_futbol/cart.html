@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | Golaço</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 min-h-screen flex flex-col">
+    
+    <!-- Navbar -->
+    <nav class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="{% url 'home' %}" class="text-2xl font-black tracking-tighter text-emerald-400">
+                    GOLAÇO<span class="text-white">.FC</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    {% if user.is_authenticated %}
+                        <span class="text-sm font-medium hidden sm:block">Hola, {{ user.username }}</span>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="text-sm font-medium hover:text-emerald-400 transition">Iniciar Sesión</a>
+                        <a href="{% url 'register' %}" class="bg-emerald-500 hover:bg-emerald-400 text-gray-900 text-sm font-bold py-2 px-4 rounded-full transition shadow-sm">Registrarse</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido del carrito -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-extrabold text-gray-900">Tu Carrito de Compras</h1>
+            {% if cart|length > 0 %}
+            <a href="{% url 'clear_cart' %}" class="text-sm font-medium text-red-500 hover:text-red-700 transition">
+                Vaciar carrito
+            </a>
+            {% endif %}
+        </div>
+
+        {% if cart|length > 0 %}
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+                <ul class="divide-y divide-gray-200">
+                    {% for item in cart %}
+                    <li class="p-6 flex items-center justify-between">
+                        <div class="flex items-center space-x-6">
+                            <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200 bg-gray-100 p-2">
+                                {% if item.product.image_url %}
+                                    <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="h-full w-full object-contain object-center">
+                                {% endif %}
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">{{ item.product.name }}</h3>
+                                <p class="text-gray-500 mt-1">Precio ud: ${{ item.price }}</p>
+                                <p class="text-emerald-600 font-semibold mt-1">Cantidad: {{ item.quantity }}</p>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col items-end">
+                            <p class="text-2xl font-black text-gray-900">${{ item.total_price }}</p>
+                            <a href="{% url 'remove_from_cart' item.product.id %}" class="text-sm text-red-400 hover:text-red-600 mt-2 font-medium">
+                                Eliminar
+                            </a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                
+                <!-- Resumen Total -->
+                <div class="bg-gray-50 p-6 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-medium text-gray-900">Total a pagar</span>
+                        <span class="text-3xl font-black text-emerald-500">${{ cart.get_total_price }}</span>
+                    </div>
+                    <div class="mt-6">
+                        <a href="{% url 'checkout' %}" class="w-full flex items-center justify-center rounded-xl border border-transparent bg-gray-900 px-6 py-4 text-base font-bold text-white shadow-sm hover:bg-emerald-500 transition-colors">
+                            Proceder al Pago
+                        </a>
+                    </div>
+                    <div class="mt-4 flex justify-center text-center text-sm text-gray-500">
+                        <p>
+                            o <a href="{% url 'home' %}" class="font-medium text-emerald-500 hover:text-emerald-400">Continuar Comprando <span aria-hidden="true"> &rarr;</span></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <h2 class="text-xl font-bold text-gray-900 mb-2">Tu carrito está vacío</h2>
+                <p class="text-gray-500 mb-6">Aún no has agregado ninguna camiseta a tu compra.</p>
+                <a href="{% url 'home' %}" class="inline-flex items-center justify-center rounded-xl bg-gray-900 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-500 transition-colors">
+                    Ir a la tienda
+                </a>
+            </div>
+        {% endif %}
+    </main>
+
+</body>
+</html>

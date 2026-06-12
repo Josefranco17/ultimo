@@ -1,0 +1,15 @@
+# Base de datos local de SQLite
+db.sqlite3
+
+# Archivos compilados y temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entornos virtuales (por si usas alguno después)
+venv/
+env/
+
+# Archivos de editores de código
+.vscode/

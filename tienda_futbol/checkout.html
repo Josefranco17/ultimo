@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Exitoso | Golaço</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-12 rounded-2xl shadow-xl w-full max-w-lg text-center">
+        <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+        <h1 class="text-3xl font-black text-gray-900 mb-4">¡Pedido Confirmado!</h1>
+        <p class="text-gray-600 mb-8">Tu compra se ha procesado correctamente. Prepararemos tus camisetas para el envío.</p>
+        
+        <a href="{% url 'home' %}" class="bg-gray-900 text-white font-bold py-3 px-6 rounded-xl hover:bg-emerald-500 transition-colors shadow-md inline-block w-full">
+            Volver a la tienda
+        </a>
+    </div>
+</body>
+</html>

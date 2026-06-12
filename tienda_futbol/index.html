@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golaço | Camisetas de Fútbol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900">
+    
+    <!-- Navbar -->
+    <nav class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="{% url 'home' %}" class="text-2xl font-black tracking-tighter text-emerald-400">
+                    GOLAÇO<span class="text-white">.FC</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    {% if user.is_authenticated %}
+                        <span class="text-sm font-medium hidden sm:block">Hola, {{ user.username }}</span>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="text-sm text-gray-300 hover:text-red-400 transition">Salir</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="text-sm font-medium hover:text-emerald-400 transition">Iniciar Sesión</a>
+                        <a href="{% url 'register' %}" class="bg-emerald-500 hover:bg-emerald-400 text-gray-900 text-sm font-bold py-2 px-4 rounded-full transition">Registrarse</a>
+                    {% endif %}
+                    
+                    <!-- Ícono de Carrito -->
+                    <a href="{% url 'cart_detail' %}" class="relative p-2 text-gray-300 hover:text-emerald-400 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        {% if cart_items_count > 0 %}
+                            <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-gray-900 transform translate-x-1/4 -translate-y-1/4 bg-emerald-400 rounded-full">{{ cart_items_count }}</span>
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="bg-gray-800 text-white py-16 text-center border-t border-gray-700">
+        <h1 class="text-5xl font-extrabold mb-4 tracking-tight">Viste los colores de tu pasión</h1>
+        <p class="text-xl text-gray-400 mb-8">Las mejores camisetas retro y de la temporada actual.</p>
+    </header>
+
+    <!-- Catálogo de Camisetas -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for product in products %}
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+                <div class="h-64 overflow-hidden bg-gray-200 relative">
+                    {% if product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-400">Sin Imagen</div>
+                    {% endif %}
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2 leading-tight">{{ product.name }}</h2>
+                    <div class="flex items-center justify-between mt-auto pt-4">
+                        <span class="text-2xl font-black text-gray-900">${{ product.price }}</span>
+                        <form action="{% url 'add_to_cart' product.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-gray-900 text-white p-3 rounded-full hover:bg-emerald-500 transition-colors shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 text-gray-500">
+                No hay camisetas disponibles por el momento.
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
